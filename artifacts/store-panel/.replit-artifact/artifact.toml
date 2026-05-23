@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Store Panel"
+version = "1.0.0"
+id = "artifacts/store-panel"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23234
+
+[services.development]
+run = "pnpm --filter @workspace/store-panel run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/store-panel", "run", "build" ]
+publicDir = "artifacts/store-panel/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23234"
+BASE_PATH = "/"
